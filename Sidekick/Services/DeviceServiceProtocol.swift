@@ -1,0 +1,14 @@
+//
+//  DeviceServiceProtocol.swift
+//  Sidekick
+//
+//  Created by William on 25/01/26.
+//
+
+protocol DeviceServiceProtocol<T> {
+    associatedtype T: Device
+    
+    func devices() async -> [T]
+    func boot(_ device: Device) async -> Void
+    func shutdown(_ device: Device) async -> Void
+}
