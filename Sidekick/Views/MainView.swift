@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MainView: View {
-    @Environment(DevicesViewModel.self) private var viewModel
+    @EnvironmentObject private var viewModel: DevicesViewModel
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -66,7 +66,7 @@ struct MainView: View {
                 }
                 .padding(.vertical, 1)
             }
-            .scrollIndicators(.visible)
+            .scrollIndicators(.hidden)
         }
         .padding()
     }

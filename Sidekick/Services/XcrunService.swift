@@ -6,9 +6,70 @@
 //
 
 import Foundation
+import Combine
 
 class XCrunService: DeviceServiceProtocol {
-    func devices() async -> [IOS] {
+    func devices() -> AnyPublisher<[IOS], Never> {
+        return Timer.publish(every: 1.0, on: .main, in: .common)
+            .autoconnect()
+            .flatMap { _ in
+                Future { promise in
+                    Task {
+                        let result = await self.all()
+                        promise(.success(result))
+                    }
+                }
+            }
+            .eraseToAnyPublisher()
+    }
+    
+    func boot(_ device: Device) async {
+        return await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                let xcrun = Process()
+                let bash = Process()
+                
+                xcrun.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+                xcrun.arguments = ["simctl", "boot", device.id]
+                
+                bash.executableURL = URL(fileURLWithPath: "/bin/bash")
+                bash.arguments = ["-c", "open -a Simulator --args -CurrentDeviceUDID \(device.id)"]
+                
+                do {
+                    try xcrun.run()
+                    xcrun.waitUntilExit()
+                    
+                    try bash.run()
+                    bash.waitUntilExit()
+                    
+                    continuation.resume()
+                } catch {
+                    continuation.resume()
+                }
+            }
+        }
+    }
+    
+    func shutdown(_ device: Device) async {
+        return await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                let process = Process()
+                
+                process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+                process.arguments = ["simctl", "shutdown", device.id]
+                
+                do {
+                    try process.run()
+                    process.waitUntilExit()
+                    continuation.resume()
+                } catch {
+                    continuation.resume()
+                }
+            }
+        }
+    }
+    
+    private func all() async -> [IOS] {
         return await withCheckedContinuation { continuation in
             DispatchQueue.global().async {
                 let process = Process()
@@ -59,52 +120,6 @@ class XCrunService: DeviceServiceProtocol {
                     continuation.resume(returning: entities)
                 } catch {
                     continuation.resume(returning: [])
-                }
-            }
-        }
-    }
-    
-    func boot(_ device: Device) async {
-        return await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                let xcrun = Process()
-                let bash = Process()
-                
-                xcrun.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
-                xcrun.arguments = ["simctl", "boot", device.id]
-                
-                bash.executableURL = URL(fileURLWithPath: "/bin/bash")
-                bash.arguments = ["-c", "open -a Simulator --args -CurrentDeviceUDID \(device.id)"]
-                
-                do {
-                    try xcrun.run()
-                    xcrun.waitUntilExit()
-                    
-                    try bash.run()
-                    bash.waitUntilExit()
-                    
-                    continuation.resume()
-                } catch {
-                    continuation.resume()
-                }
-            }
-        }
-    }
-    
-    func shutdown(_ device: Device) async {
-        return await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                let process = Process()
-                
-                process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
-                process.arguments = ["simctl", "shutdown", device.id]
-                
-                do {
-                    try process.run()
-                    process.waitUntilExit()
-                    continuation.resume()
-                } catch {
-                    continuation.resume()
                 }
             }
         }

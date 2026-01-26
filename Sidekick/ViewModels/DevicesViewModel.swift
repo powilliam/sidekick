@@ -6,13 +6,13 @@
 //
 
 import Foundation
+import Combine
 
-@Observable
-class DevicesViewModel {
+class DevicesViewModel: ObservableObject {
     static let shared = DevicesViewModel()
     
-    var ios: [Device] = []
-    var android: [Device] = []
+    @Published var ios: [IOS] = []
+    @Published var android: [Android] = []
     
     var count: Int {
         ios.count + android.count
@@ -27,11 +27,14 @@ class DevicesViewModel {
     ) {
         self.xcrun = xcrun
         self.avd = avd
-    }
-    
-    func populate() async {
-        self.ios = await xcrun.devices()
-        self.android = await avd.devices()
+        
+        xcrun.devices()
+            .receive(on: DispatchQueue.main)
+            .assign(to: &$ios)
+        
+        avd.devices()
+            .receive(on: DispatchQueue.main)
+            .assign(to: &$android)
     }
     
     func interact(_ device: Device) async {

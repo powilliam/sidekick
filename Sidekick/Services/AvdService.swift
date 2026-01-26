@@ -6,29 +6,25 @@
 //
 
 import Foundation
+import Combine
 
 class AvdService: DeviceServiceProtocol {
     private let emulatorPath = "/Users/\(NSUserName())/Library/Android/sdk/emulator/emulator"
     private let adbPath = "/Users/\(NSUserName())/Library/Android/sdk/platform-tools/adb"
 
-    func devices() async -> [Android] {
-        let availableAvdNames = await getAvailableAvdNames()
-        let runningDevices = await getRunningDevices()
-        
-        var entities: [Android] = []
-        
-        for name in availableAvdNames {
-            let runningMatch = runningDevices.first(where: { $0.name == name })
-            let entity = Android(
-                id: runningMatch?.id ?? name,
-                name: name,
-                running: runningMatch != nil
-            )
-            
-            entities.append(entity)
-        }
-        
-        return entities
+    func devices() -> AnyPublisher<[Android], Never> {
+        return Timer.publish(every: 1.0, on: .main, in: .common)
+            .autoconnect()
+            .flatMap { _ in
+                Future { promise in
+                    Task {
+                        let result = await self.all()
+                        promise(.success(result))
+                    }
+                }
+            }
+            .removeDuplicates()
+            .eraseToAnyPublisher()
     }
 
     func boot(_ device: Device) async {
@@ -65,6 +61,26 @@ class AvdService: DeviceServiceProtocol {
                 }
             }
         }
+    }
+    
+    private func all() async -> [Android] {
+        let availableAvdNames = await getAvailableAvdNames()
+        let runningDevices = await getRunningDevices()
+        
+        var entities: [Android] = []
+        
+        for name in availableAvdNames {
+            let runningMatch = runningDevices.first(where: { $0.name == name })
+            let entity = Android(
+                id: runningMatch?.id ?? name,
+                name: name,
+                running: runningMatch != nil
+            )
+            
+            entities.append(entity)
+        }
+        
+        return entities
     }
 
     private func getAvailableAvdNames() async -> [String] {

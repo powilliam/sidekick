@@ -22,7 +22,7 @@ struct DeviceView: View {
     }
 }
 
-struct IOSView: View {
+private struct IOSView: View {
     let device: IOS
     let action: () -> Void
     
@@ -51,7 +51,7 @@ struct IOSView: View {
     }
 }
 
-struct AndroidView: View {
+private struct AndroidView: View {
     let device: Android
     let action: () -> Void
     
