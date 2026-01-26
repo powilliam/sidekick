@@ -10,10 +10,28 @@
 		F4502E432F259670000FD20A /* SidekickApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SidekickApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F467F5B22F281827007735E8 /* Exceptions for ".github" folder in "SidekickApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"workflows/build-macos.yaml",
+			);
+			target = F4502E422F259670000FD20A /* SidekickApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F44EBDE72F25D95C0080C082 /* Sidekick */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Sidekick;
+			sourceTree = "<group>";
+		};
+		F467F5AD2F281805007735E8 /* .github */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F467F5B22F281827007735E8 /* Exceptions for ".github" folder in "SidekickApp" target */,
+			);
+			path = .github;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +50,7 @@
 		F4502E3A2F259670000FD20A = {
 			isa = PBXGroup;
 			children = (
+				F467F5AD2F281805007735E8 /* .github */,
 				F44EBDE72F25D95C0080C082 /* Sidekick */,
 				F4502E442F259670000FD20A /* Products */,
 			);
@@ -62,6 +81,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				F44EBDE72F25D95C0080C082 /* Sidekick */,
+				F467F5AD2F281805007735E8 /* .github */,
 			);
 			name = SidekickApp;
 			packageProductDependencies = (
