@@ -1,0 +1,16 @@
+{
+  "source": "/Users/workstation/Studies/SidekickApp/Sidekick/SidekickApp.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "My Macos App",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 14
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/workstation/Studies/SidekickApp/build/Build/Products/Release/SidekickApp.app/Contents/MacOS/SidekickApp'
+relocations:     []
+...

@@ -1,0 +1,40 @@
+{
+  "source": "/Users/workstation/Studies/SidekickApp/Sidekick/Views/MainView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Devices",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 17
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld available",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 20
+        }
+      },
+      {
+        "comment": "",
+        "key": "iOS",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Android",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 55
+        }
+      }
+    ]
+  },
+  "version": 1
+}

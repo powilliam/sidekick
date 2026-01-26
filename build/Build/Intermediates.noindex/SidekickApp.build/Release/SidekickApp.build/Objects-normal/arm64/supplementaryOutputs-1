@@ -1,0 +1,12 @@
+{
+  "/Users/workstation/Studies/SidekickApp/Sidekick/Models/Device.swift" : {
+    "abi-baseline-json" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp.abi.json",
+    "const-values" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp-primary.swiftconstvalues",
+    "dependencies" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp-primary.d",
+    "diagnostics" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp-primary.dia",
+    "objc-header" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp-Swift.h",
+    "swiftdoc" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp.swiftdoc",
+    "swiftmodule" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp.swiftmodule",
+    "swiftsourceinfo" : "/Users/workstation/Studies/SidekickApp/build/Build/Intermediates.noindex/SidekickApp.build/Release/SidekickApp.build/Objects-normal/arm64/SidekickApp.swiftsourceinfo"
+  }
+}
