@@ -47,5 +47,6 @@ jobs:
     - name: Upload DMG artifact
       uses: actions/upload-artifact@v4
       with:
-        name: YourAppName-DMG
-        path: YourAppName.dmg
+        name: SidekickApp-DMG
+        path: SidekickApp.dmg
+        retention-days: 30
