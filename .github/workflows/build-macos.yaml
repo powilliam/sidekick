@@ -22,31 +22,9 @@ jobs:
           CODE_SIGNING_REQUIRED=NO \
           CODE_SIGNING_ALLOWED=NO
     
-    - name: Copy app to build folder
-      run: |
-        # Find and copy the built app
-        find ./build/Build/Products/Release -name "*.app" -exec cp -R {} ./build/ \;
-    
-    - name: Create DMG
-      run: |
-        # Install create-dmg if needed
-        brew install create-dmg
-        
-        # Create DMG
-        create-dmg \
-          --volname "SidekickApp" \
-          --window-pos 200 120 \
-          --window-size 800 400 \
-          --icon-size 100 \
-          --icon "SidekickApp.app" 200 190 \
-          --hide-extension "SidekickApp.app" \
-          --app-drop-link 600 185 \
-          "SidekickApp.dmg" \
-          "./build/SidekickApp.app"
-    
-    - name: Upload DMG artifact
+    - name: Upload App artifact
       uses: actions/upload-artifact@v4
       with:
-        name: SidekickApp-DMG
-        path: SidekickApp.dmg
+        name: SidekickApp.app
+        path: ./build/Build/Products/Release/SidekickApp.app
         retention-days: 30
